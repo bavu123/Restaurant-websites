@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Paradise</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#111;
+    color:white;
+}
+
+/* Navbar */
+
+nav{
+    width:100%;
+    padding:15px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:black;
+    position:fixed;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:32px;
+    font-weight:bold;
+    color:orange;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+}
+
+nav ul li{
+    margin-left:25px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-size:18px;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:orange;
+}
+
+/* Hero */
+
+.hero{
+    height:100vh;
+    background:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1600&auto=format&fit=crop') no-repeat center center/cover;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    animation:bgZoom 10s infinite alternate;
+}
+
+@keyframes bgZoom{
+    from{
+        background-size:100%;
+    }
+    to{
+        background-size:110%;
+    }
+}
+
+.hero-content{
+    background:rgba(0,0,0,0.6);
+    padding:40px;
+    border-radius:20px;
+    animation:fadeIn 2s ease;
+}
+
+.hero-content h1{
+    font-size:60px;
+    color:orange;
+}
+
+.hero-content p{
+    margin-top:15px;
+    font-size:22px;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:12px 30px;
+    background:orange;
+    color:white;
+    text-decoration:none;
+    border-radius:30px;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:red;
+    transform:scale(1.1);
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Sections */
+
+section{
+    padding:80px 8%;
+}
+
+.title{
+    text-align:center;
+    font-size:40px;
+    color:orange;
+    margin-bottom:40px;
+}
+
+/* About */
+
+.about{
+    display:flex;
+    gap:40px;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.about img{
+    width:400px;
+    border-radius:20px;
+    animation:float 3s infinite ease-in-out;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-15px);
+    }
+    100%{
+        transform:translateY(0);
+    }
+}
+
+.about-text{
+    flex:1;
+}
+
+.about-text h2{
+    font-size:35px;
+    margin-bottom:20px;
+}
+
+.about-text p{
+    line-height:1.8;
+    font-size:18px;
+}
+
+/* Menu */
+
+.menu-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:#222;
+    border-radius:20px;
+    overflow:hidden;
+    transition:0.5s;
+    opacity:0;
+    transform:translateY(50px);
+}
+
+.card.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.card:hover{
+    transform:scale(1.05);
+}
+
+.card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.card-content h3{
+    color:orange;
+}
+
+.price{
+    margin-top:10px;
+    color:lime;
+    font-size:20px;
+}
+
+/* Food Apps */
+
+.food-apps{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    margin-top:40px;
+    flex-wrap:wrap;
+}
+
+.food-apps img{
+    width:120px;
+    height:120px;
+    background:white;
+    padding:15px;
+    border-radius:20px;
+    transition:0.5s;
+}
+
+.food-apps img:hover{
+    transform:scale(1.1) rotate(5deg);
+    box-shadow:0 0 20px orange;
+}
+
+/* Contact */
+
+.contact{
+    text-align:center;
+}
+
+.social-icons{
+    margin-top:30px;
+}
+
+.social-icons i{
+    font-size:30px;
+    margin:15px;
+    color:orange;
+    transition:0.3s;
+}
+
+.social-icons i:hover{
+    transform:scale(1.3);
+    color:red;
+}
+
+/* Footer */
+
+footer{
+    background:black;
+    text-align:center;
+    padding:20px;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    nav ul{
+        display:none;
+    }
+
+    .hero-content h1{
+        font-size:40px;
+    }
+
+    .about{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .about img{
+        width:100%;
+    }
+
+}
+
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+
+<nav>
+
+    <div class="logo">Food Paradise</div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+</nav>
+
+<!-- Hero -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+        <h1>Welcome To Food Paradise</h1>
+        <p>Delicious Food & Amazing Taste</p>
+
+        <a href="#menu" class="btn">Explore Menu</a>
+    </div>
+
+</section>
+
+<!-- About -->
+
+<section id="about">
+
+    <h1 class="title">About Us</h1>
+
+    <div class="about">
+
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=1000&auto=format&fit=crop">
+
+        <div class="about-text">
+
+            <h2>Best Restaurant In Town</h2>
+
+            <p>
+                We provide fresh and tasty food with high quality ingredients.
+                Enjoy delicious meals and desserts with amazing ambience.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Menu -->
+
+<section id="menu">
+
+    <h1 class="title">Our Menu</h1>
+
+    <div class="menu-container">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=1000&auto=format&fit=crop">
+
+            <div class="card-content">
+                <h3>Cheese Burger</h3>
+                <p>Hot and spicy burger with cheese.</p>
+                <div class="price">₹199</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=1000&auto=format&fit=crop">
+
+            <div class="card-content">
+                <h3>Italian Pizza</h3>
+                <p>Fresh pizza with tasty toppings.</p>
+                <div class="price">₹299</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=1000&auto=format&fit=crop">
+
+            <div class="card-content">
+                <h3>Healthy Salad</h3>
+                <p>Fresh vegetables with sauce.</p>
+                <div class="price">₹149</div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Food Apps -->
+
+<section>
+
+    <h1 class="title">Order Online</h1>
+
+    <div class="food-apps">
+
+        <a href="https://www.zomato.com/" target="_blank">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/75/Zomato_logo.png">
+        </a>
+
+        <a href="https://www.swiggy.com/" target="_blank">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/1/13/Swiggy_logo.png">
+        </a>
+
+        <a href="https://www.dominos.co.in/" target="_blank">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/7/74/Dominos_pizza_logo.svg">
+        </a>
+
+    </div>
+
+</section>
+
+<!-- Contact -->
+
+<section id="contact">
+
+    <h1 class="title">Contact Us</h1>
+
+    <div class="contact">
+
+        <p>Email : foodparadise@gmail.com</p>
+        <p>Phone : +91 9876543210</p>
+
+        <div class="social-icons">
+            <i class="fab fa-facebook"></i>
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-youtube"></i>
+            <i class="fab fa-twitter"></i>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Footer -->
+
+<footer>
+    <p>© 2026 Food Paradise | All Rights Reserved</p>
+</footer>
+
+<script>
+
+/* Button Animation */
+
+const btn = document.querySelector(".btn");
+
+btn.addEventListener("mouseover", () => {
+    btn.innerHTML = "Order Now 🍕";
+});
+
+btn.addEventListener("mouseout", () => {
+    btn.innerHTML = "Explore Menu";
+});
+
+/* Scroll Animation */
+
+window.addEventListener("scroll", () => {
+
+    const cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+
+        const cardTop = card.getBoundingClientRect().top;
+
+        if(cardTop < window.innerHeight - 100){
+            card.classList.add("show");
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
